@@ -29,7 +29,7 @@ class StudentModel
 		}
 		mysqli_free_result($result); */
 		$data = mysqli_fetch_all($result, MYSQLI_ASSOC);
-		// print_r($data);
+		mysqli_free_result($result);
 		return $data;
 	}
 	
@@ -54,7 +54,16 @@ class StudentModel
 	
 	public function create($name, $course, $email)
 	{
-		$result = mysqli_query($this->db, "INSERT INTO student_record (`name`,`course`,`email`) VALUES ('$name', '$course', '$email')");
+		$result = mysqli_query($this->db, "SELECT COUNT(*) as total FROM student_record WHERE `name`='$name'");
+		$data = mysqli_fetch_assoc($result);
+		
+		if ($data['total'] > 0) {
+			return -1;
+		} else {
+			$emailValue = (empty($email)) ? "NULL" : "'$email'";
+			mysqli_query($this->db, "INSERT INTO student_record (`name`,`course`,`email`) VALUES ('$name', '$course', $emailValue)");
+			return 1;
+		}
 	}
 	
 	
@@ -67,7 +76,9 @@ class StudentModel
 	
 	public function recordEdit($sid, $name, $course, $email)
 	{
-		// Check if we actually found a record first!
+		$name   = $this->cleanInput($name);
+		$course = $this->cleanInput($course);
+		$email  = $this->cleanInput($email);
 		$result = mysqli_query($this->db, "UPDATE student_record SET `name`='$name',`course`='$course',`email`='$email' WHERE `id`='$sid'");
 	}
 	
@@ -76,7 +87,8 @@ class StudentModel
 	{
 		$records = $this->getRecordByID($sid);
 		
-		// Check if we actually found a record first!
+		// Check if there is a record found
+		// $records look like this: [["id" => "0" ...]]
 		if (!empty($records)) {
 			$data   = $records[0]; // Get the first (and only) row
 			$id     = $data['id'];

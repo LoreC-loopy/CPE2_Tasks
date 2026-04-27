@@ -25,9 +25,9 @@ INSERT INTO `accounts` (`username`, `password`) VALUES
 CREATE TABLE `student_record`
 (
 `id` int auto_increment primary key,
-`name` varchar(50) not null,
+`name` varchar(50) not null unique,
 `course` varchar(10) not null,
-`email` varchar(50)
+`email` varchar(50) null unique
 ) ENGINE=InnoDB;
 
 SELECT * FROM `student_record`;

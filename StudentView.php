@@ -11,12 +11,17 @@
 			min-width: 600px;
 			text-align: center;
 		}
+		
+		.to_maroon {
+			background-color: #800000 !important;
+		}
 	</style>
 	
 </head>
 
 <body>
 
+<!--=========== LOGIN PAGE ===========-->
 <?php if (!$logged_in) { ?>
   <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
     <div class="card shadow p-4" style="width: 380px;">
@@ -46,9 +51,11 @@
       </p>
     </div>
   </div>
-  
+
+
+<!--=========== DASHBOARD ===========-->
 <?php } else { ?>
-    <nav class="navbar navbar-dark bg-primary px-4">
+    <nav class="navbar navbar-dark bg-primary px-4 to_maroon">
       <span class="navbar-brand mb-0 h1">Record System</span>
       <div class="d-flex align-items-center gap-3">
         <span class="text-white">Logged in as: <strong><?php echo htmlspecialchars($username ?? 'Guest'); ?></strong></span>
@@ -66,15 +73,17 @@
 
     <div class="container py-3">
       <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white">
+        <div class="card-header bg-primary text-white to_maroon">
           <h3 class="mb-0">Record Management Table</h3>
         </div>
 
         <div class="card-body">
 			<form method="POST" action="">
 				<div class="d-flex justify-content-between align-items-center mb-3">
+				
+				<!--=========== ADMIN RIBBON BUTTONS ===========-->
 				<?php if ($isAdmin) { ?>
-						<button name="submit" value="add_record" class="btn btn-outline-secondary">Add Record</button>
+						<button type="submit" name="create_menu" class="btn btn-outline-secondary">Add Record</button>
 						<button type="submit" name="bulk_delete" class="btn btn-danger" onclick="return confirm('Delete selected records?')">Delete Selected</button>
 						
 						<!-- ALERT -->
@@ -91,13 +100,17 @@
 					<table class="table table-bordered table-striped align-middle">
 					  <thead class="table-dark">
 						<tr>
+							<!-- CHECKBOX COLUMN FOR ADMIN -->
 							<?php if ($isAdmin) { ?>
 							<th style="width: 60px;"><input type="checkbox" id="selectAll" class="form-check-input"></th>
 							<?php } ?>
+							
 							<th>ID</th>
 							<th>Name</th>
 							<th>Course</th>
 							<th>Email</th>
+							
+							<!-- ACTION COLUMN FOR ADMIN -->
 							<?php if ($isAdmin) { ?>
 							<th style="width: 150px;">Action</th>
 							<?php } ?>
@@ -111,6 +124,7 @@
 						<?php } else { ?>
 							<?php foreach ($records as $record): ?>
 								<tr>
+									<!-- CHECKBOX FOR ADMIN -->
 									<?php if ($isAdmin) { ?>
 									<td>
 										<input type="checkbox" name="selected_ids[]" class="form-check-input row-checkbox" value="<?= htmlspecialchars($record['id']); ?>">
@@ -120,6 +134,8 @@
 									<td><?= htmlspecialchars($record['name']); ?></td>
 									<td><?= htmlspecialchars($record['course']); ?></td>
 									<td><?= htmlspecialchars($record['email']); ?></td>
+									
+									<!-- ACTION BUTTONS FOR ADMIN -->
 									<?php if ($isAdmin) {?>
 										<td>
 											<button type="submit" name="edit_menu" value="<?= $record['id']?>" class="btn btn-sm btn-warning">Edit</button>
@@ -159,8 +175,35 @@
 						   value="<?php echo isset($email) ? htmlspecialchars($email) : ''; ?>">
 
 					<div style="text-align: center; margin-top:10px">
-					<button type="submit" name="edit_record" value="<?= $_POST['edit_menu']?>" class="btn btn-primary w-40">Save</button>
-					<button type="submit" name="close_edit" class="btn btn-primary w-40">Cancel</button>
+					<button type="submit" name="edit_record" value="<?= $_POST['edit_menu']?>" class="btn btn-primary w-40 to_maroon">Save</button>
+					<button type="submit" name="close_edit" class="btn btn-primary w-40 to_maroon">Cancel</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	<?php } ?>
+	
+	
+		<!-- ================================== CREATE FORM ================================== -->
+	<?php if (isset($_POST['create_menu'])) { ?>
+		<div class="container d-flex justify-content-center align-items-center" 
+			style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; pointer-events: auto;">
+			<div class="card shadow p-4" style="width: 380px;">
+				<h3 class="text-center mb-3">Update Record</h3>
+				<form method="POST">
+					<input type="text" name="name" id="name" required  style="width:80%; margin-bottom:5px" placeholder="Name">
+					<br>
+					<select name="course" id="course" style="width:80%; margin-bottom:5px">
+						<option value="BSIT">BSIT</option>
+						<option value="BSCS">BSCS</option>
+						<option value="BSIS">BSIS</option>
+					</select>
+					<br style="margin-bottom:5px">
+					<input type="email" name="email" id="email"  style="width:80%; margin-bottom:5px" placeholder="example@gmail.com">
+
+					<div style="text-align: center; margin-top:10px">
+					<button type="submit" name="create_record" class="btn btn-primary w-40 to_maroon">Add</button>
+					<a href="index.php" class="btn btn-secondary w-40 to_maroon">Cancel</a>
 					</div>
 				</form>
 			</div>
