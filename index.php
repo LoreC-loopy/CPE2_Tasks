@@ -50,7 +50,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $res = "Invalid username or password.";
         }
+
+	// Saving Student Database
+	if (isset($_POST['save_btn'])) {
+        $inputName = $model->cleanInput($_POST['student_name'] ?? '');
+        $inputCourse = $model->cleanInput($_POST['student_course'] ?? '');
+        $inputEmail = $model->cleanInput($_POST['student_email'] ?? '');
+
+        if (!empty($inputName) && !empty($inputCourse)) {
+            if ($model->create($inputName, $inputCourse, $inputEmail)) {
+                $res = "Successfully Saved!";
+            }
+        } else {
+            $res = "ERROR! Name and Course are required!";
+        }
     }
+		
 	// Inside the POST block in your Controller:
 	if (isset($_POST['bulk_delete']) && isset($_POST['selected_ids'])) {
 		$idsToDelete = $_POST['selected_ids']; // This is an array of IDs
