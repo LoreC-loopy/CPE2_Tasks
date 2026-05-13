@@ -1,0 +1,18 @@
+.to_maroon {
+	background-color: #800000 !important;
+}
+
+.table-responsive { overflow-x: auto; }
+
+.modal .form-control, .modal .form-select {
+	width: 100%;
+}
+
+.card-header .status-alert {
+	margin-left: 1rem;
+}
+
+.navbar .navbar-brand { font-weight: 600; }
+.navbar .user-info { white-space: nowrap; }
+
+.admin-actions > * { margin-right: .5rem; }

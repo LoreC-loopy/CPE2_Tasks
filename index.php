@@ -1,50 +1,8 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
 
-require "StudentModel.php";
-
-// -------------------- Flash helpers (PRG) --------------------
-function set_flash(string $msg): void {
-    $_SESSION['flash_message'] = $msg;
-}
-
-function get_flash(): string {
-    $m = $_SESSION['flash_message'] ?? '';
-    if (isset($_SESSION['flash_message'])) unset($_SESSION['flash_message']);
-    return $m;
-}
-
-// Initialize variables
-$res       = ""; 
-$model     = new StudentModel();
-$records   = [];
-$usernames = [];
-$passwords = [];
-$id        = 0;
-$name = $course = $email = "";
-
-// Confirmation UI state
-$showDeleteConfirm = false;
-$pendingDeleteIds  = [];
-$pendingDeleteNames = [];
-$isBulkPending = false;
-
-// Handle Logout
-if (isset($_GET['logout'])) {
-    session_destroy();
-    header("Location: index.php");
-    exit();
-}
-
-// Persist login state from Session
-$logged_in = $_SESSION['logged_in'] ?? false;
-$username  = $_SESSION['username'] ?? "";
-$isAdmin   = ($username === "admin");
-
-// If there is a flash message from a previous action, show it
-$res = get_flash();
+// Allows other folders to access all variables and functions available
+// Essentially globalizing variables and functions
+require "config.php";
 
 // ==================== Helper Functions ======================
 

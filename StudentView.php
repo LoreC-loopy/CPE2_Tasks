@@ -2,26 +2,7 @@
 <html>
 <head>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .to_maroon {
-            background-color: #800000 !important;
-        }
-
-        .table-responsive { overflow-x: auto; }
-
-        .modal .form-control, .modal .form-select {
-            width: 100%;
-        }
-
-        .card-header .status-alert {
-            margin-left: 1rem;
-        }
-
-        .navbar .navbar-brand { font-weight: 600; }
-        .navbar .user-info { white-space: nowrap; }
-
-        .admin-actions > * { margin-right: .5rem; }
-    </style>
+	<link href="CSS/style.css" rel="stylesheet">
 </head>
 
 <body>
