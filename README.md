@@ -1,7 +1,7 @@
 # Layout Reference:
-
-<img src="img1.png" width="150">
-
+<p align="center">
+<img src="img1.png" width="350">
+</p>
 Name Reference:
 
 LoreC-Loopy => Omay
