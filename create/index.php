@@ -38,7 +38,7 @@ $records = $model->getAllRecords();
 
 if ($isAdmin && !$isLeaving)
 {
-	require ".php";  // NOTE: create a new .php file for create
+	require "StudentCreate.php";  // NOTE: create a new .php file for create
 }
 else
 {
