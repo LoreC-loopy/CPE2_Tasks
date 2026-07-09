@@ -2,15 +2,6 @@
 <p align="center">
 <img src="img1.png" width="350">
 </p>
-Name Reference:
-
-LoreC-Loopy => Omay
-
-dev1 => 
-
-dev2 =>
-
-dev3 => 
 
 
 
