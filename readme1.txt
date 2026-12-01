@@ -1,9 +1,5 @@
-VERSION: 1.4
-RELEASE_DATE: 2026-06-01
-NOTES: Major security patch and layout update.
-
+VERSION: 1.8.1
 FILES:
-StudentModel.php
-delete/DeleteModal.php
-delete/StudentDelete.php
-delete/index.php
+index.php|REPLACE_WITH_64_HEX_SHA256
+img1.png|REPLACE_WITH_64_HEX_SHA256
+config.php|REPLACE_WITH_64_HEX_SHA256
