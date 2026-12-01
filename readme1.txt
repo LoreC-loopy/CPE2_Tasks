@@ -1,4 +1,4 @@
-VERSION: 1.3
+VERSION: 1.4
 RELEASE_DATE: 2026-06-01
 NOTES: Major security patch and layout update.
 
