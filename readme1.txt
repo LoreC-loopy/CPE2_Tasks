@@ -4,5 +4,5 @@ NOTES: Major security patch and layout update.
 
 FILES:
 config.php
-update/3_trash_vid.mp4
-update/6_siphon_vid.mp4
+update/StudentUpdate.php
+update/EditModal.php
